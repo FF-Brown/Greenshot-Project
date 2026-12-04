@@ -207,7 +207,7 @@ pool, here on the HDR image:
   plugin does: its layout (the modules from the matrix of ZXing.Net, `BarcodeLayout`) is drawn with GDI+ for the editor and with
   ImageSharp for the HDR file, the same way.
 - **Filter:** the filters of highlighters and obfuscation (`ElementImageFilters`), done on the HDR pixels so the area keeps its
-  brightness. Blur, pixelate (also inverted), the highlighter, area highlight, grayscale and the magnifier work this way, as strong as in the editor
+  brightness. Blur, pixelate (also inverted), the highlighter, area highlight, grayscale, zoom blur and the magnifier work this way, as strong as in the editor
   and not finer than the levels of the SDR image. Blur and pixelate add the same noise as in the editor (`BlurNoise`), so neither
   can be undone by calculation. Guessing the text and comparing its blur still works; only a large radius, pixelate or a
   solid fill hides text from that. The noise is up to 3 levels per color, which the eye doesn't see:

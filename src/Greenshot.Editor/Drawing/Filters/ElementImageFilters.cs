@@ -77,7 +77,7 @@ namespace Greenshot.Editor.Drawing.Filters
                     var area = element.Bounds.Normalize().Intersect(bounds);
                     areas = area.Width > 0 && area.Height > 0 ? new[] { area } : Array.Empty<NativeRect>();
                 }
-                var imageFilter = Create(filter, element.Bounds.Normalize(), areas.Select(ToRectangle).ToList(), bounds, sdrImage);
+                var imageFilter = Create(filter, element.Bounds.Normalize(), areas.Select(ToRectangle).ToList(), bounds, sdrImage, filter.Invert ? invertedHoles : null);
                 if (imageFilter == null)
                 {
                     return null;
@@ -87,7 +87,8 @@ namespace Greenshot.Editor.Drawing.Filters
             return imageFilters;
         }
 
-        private static ImageFilter Create(AbstractFilter filter, NativeRect elementBounds, IReadOnlyList<Rectangle> areas, NativeRect bounds, System.Drawing.Bitmap sdrImage)
+        private static ImageFilter Create(AbstractFilter filter, NativeRect elementBounds, IReadOnlyList<Rectangle> areas, NativeRect bounds, System.Drawing.Bitmap sdrImage,
+            IReadOnlyList<NativeRect> invertedHoles)
         {
             switch (filter)
             {
@@ -231,6 +232,27 @@ namespace Greenshot.Editor.Drawing.Filters
                     });
                 case PixelizationFilter pixelization:
                     return Pixelate(pixelization, elementBounds, areas, bounds, sdrImage);
+                case ZoomBlurFilter zoomBlur:
+                    if (invertedHoles == null)
+                    {
+                        // No editor preset makes a zoom blur which isn't inverted
+                        return null;
+                    }
+                    // Like the editor: the ellipses of the elements stay sharp, also the parts of their bounds outside them are blurred
+                    var focuses = invertedHoles.Select(hole => hole.Normalize()).Where(hole => hole.Width > 0 && hole.Height > 0).ToList();
+                    float strength = zoomBlur.Strength;
+                    return new ImageFilter($"Zoom blur {strength:P0}", (pixels, _) =>
+                    {
+                        if (focuses.Count == 0 || strength <= 0)
+                        {
+                            return;
+                        }
+                        var all = new Rectangle(0, 0, pixels.Width, pixels.Height);
+                        using var floats = FloatPixels.Of(pixels, all);
+                        using var zoomBlurred = new Image<RgbaVector>(pixels.Width, pixels.Height);
+                        ZoomBlurFilter.ZoomBlur(floats, zoomBlurred, focuses, strength);
+                        ImageFilter.CopyArea(pixels, zoomBlurred, Point.Empty, all);
+                    });
                 default:
                     // A filter of a plugin
                     return null;
@@ -247,7 +269,8 @@ namespace Greenshot.Editor.Drawing.Filters
         public static bool Supports(DrawableContainer element, System.Drawing.Image sdrImage) =>
             element.Filters.All(filter => filter is HighlightFilter or BrightnessFilter or GrayscaleFilter or BlurFilter
                                           || filter is PixelizationFilter && sdrImage is System.Drawing.Bitmap
-                                          || filter is MagnifierFilter { Invert: false });
+                                          || filter is MagnifierFilter { Invert: false }
+                                          || filter is ZoomBlurFilter { Invert: true });
 
         private static Rectangle ToRectangle(NativeRect rect) => new Rectangle(rect.X, rect.Y, rect.Width, rect.Height);
 
