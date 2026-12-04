@@ -51,7 +51,8 @@ namespace Greenshot.Editor.Drawing
             TEXT_HIGHTLIGHT,
             AREA_HIGHLIGHT,
             GRAYSCALE,
-            MAGNIFICATION
+            MAGNIFICATION,
+            ZOOM_BLUR
         };
 
         public FilterContainer(ISurface parent) : base(parent)

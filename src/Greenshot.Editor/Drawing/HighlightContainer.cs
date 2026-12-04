@@ -121,6 +121,12 @@ namespace Greenshot.Editor.Drawing
                 case PreparedFilter.MAGNIFICATION:
                     Add(new MagnifierFilter(this));
                     break;
+                case PreparedFilter.ZOOM_BLUR:
+                    Add(new ZoomBlurFilter(this)
+                    {
+                        Invert = true
+                    });
+                    break;
             }
         }
     }

@@ -94,6 +94,7 @@ namespace Greenshot.Editor.Helpers
             {"Greenshot.Editor.Drawing.Filters.BrightnessFilter", typeof(BrightnessFilter) },
             {"Greenshot.Editor.Drawing.Filters.BlurFilter", typeof(BlurFilter) },
             {"Greenshot.Editor.Drawing.Filters.PixelizationFilter", typeof(PixelizationFilter) },
+            {"Greenshot.Editor.Drawing.Filters.ZoomBlurFilter", typeof(ZoomBlurFilter) },
             {"Greenshot.Base.Interfaces.Drawing.IDrawableContainer", typeof(IDrawableContainer) },
             {"Greenshot.Base.Interfaces.Drawing.EditStatus", typeof(EditStatus) },
             {"Greenshot.Base.Interfaces.Drawing.IFieldHolder", typeof(IFieldHolder) },
