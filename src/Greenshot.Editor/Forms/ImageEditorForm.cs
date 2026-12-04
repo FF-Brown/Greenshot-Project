@@ -566,6 +566,7 @@ namespace Greenshot.Editor.Forms
             IconBinder.Bind(areaHighlightMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "areaHighlightMenuItem.Image"));
             IconBinder.Bind(grayscaleHighlightMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "grayscaleHighlightMenuItem.Image"));
             IconBinder.Bind(magnifyMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "magnifyMenuItem.Image"));
+            IconBinder.Bind(zoomBlurHighlightMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "zoomBlurHighlightMenuItem.Image"));
             IconBinder.Bind(btnFillColor, IconSource.FromResource(typeof(ImageEditorForm), "btnFillColor.Image"));
             IconBinder.Bind(btnLineColor, IconSource.FromResource(typeof(ImageEditorForm), "btnLineColor.Image"));
             IconBinder.Bind(fontBoldButton, IconSource.FromResource(typeof(ImageEditorForm), "fontBoldButton.Image"));
@@ -3880,6 +3881,7 @@ namespace Greenshot.Editor.Forms
             this.areaHighlightMenuItem.Text = Texts.Editor.HighlightArea;
             this.grayscaleHighlightMenuItem.Text = Texts.Editor.HighlightGrayscale;
             this.magnifyMenuItem.Text = Texts.Editor.HighlightMagnify;
+            this.zoomBlurHighlightMenuItem.Text = Texts.Editor.HighlightZoomBlur;
             this.btnFillColor.Text = Texts.Editor.Backcolor;
             this.btnLineColor.Text = Texts.Editor.Forecolor;
             this.counterLabel.Text = Texts.Editor.CounterStartvalue;

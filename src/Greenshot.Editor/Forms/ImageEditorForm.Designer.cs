@@ -167,6 +167,7 @@ namespace Greenshot.Editor.Forms
 			this.areaHighlightMenuItem = new ToolStripMenuItem();
 			this.grayscaleHighlightMenuItem = new ToolStripMenuItem();
 			this.magnifyMenuItem = new ToolStripMenuItem();
+			this.zoomBlurHighlightMenuItem = new ToolStripMenuItem();
 			this.btnFillColor = new ToolStripColorButton();
 			this.btnLineColor = new ToolStripColorButton();
 			this.lineThicknessLabel = new ToolStripLabel();
@@ -1133,7 +1134,8 @@ namespace Greenshot.Editor.Forms
 									this.textHighlightMenuItem,
 									this.areaHighlightMenuItem,
 									this.grayscaleHighlightMenuItem,
-									this.magnifyMenuItem});
+									this.magnifyMenuItem,
+									this.zoomBlurHighlightMenuItem});
 			this.highlightModeButton.ImageTransparentColor = System.Drawing.Color.Magenta;
 			this.highlightModeButton.Name = "highlightModeButton";
 			this.highlightModeButton.SelectedTag = FilterContainer.PreparedFilter.TEXT_HIGHTLIGHT;
@@ -1159,6 +1161,11 @@ namespace Greenshot.Editor.Forms
 			// 
 			this.magnifyMenuItem.Name = "magnifyMenuItem";
 			this.magnifyMenuItem.Tag = FilterContainer.PreparedFilter.MAGNIFICATION;
+			// 
+			// zoomBlurHighlightMenuItem
+			// 
+			this.zoomBlurHighlightMenuItem.Name = "zoomBlurHighlightMenuItem";
+			this.zoomBlurHighlightMenuItem.Tag = FilterContainer.PreparedFilter.ZOOM_BLUR;
 			// 
 			// btnFillColor
 			// 
@@ -1873,6 +1880,7 @@ namespace Greenshot.Editor.Forms
 		private ToolStripMenuItem areaHighlightMenuItem;
 		private ToolStripMenuItem textHighlightMenuItem;
 		private ToolStripMenuItem magnifyMenuItem;
+		private ToolStripMenuItem zoomBlurHighlightMenuItem;
 		private ToolStripMenuItem arrowHeadStartMenuItem;
 		private ToolStripMenuItem arrowHeadEndMenuItem;
 		private ToolStripMenuItem arrowHeadBothMenuItem;

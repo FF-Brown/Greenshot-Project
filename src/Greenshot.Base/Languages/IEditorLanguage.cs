@@ -682,6 +682,11 @@ namespace Greenshot.Base.Languages
         string HighlightText { get; }
 
         /// <summary>
+        /// Zoom blur
+        /// </summary>
+        string HighlightZoomBlur { get; }
+
+        /// <summary>
         /// Image saved to {0}.
         /// </summary>
         string Imagesaved { get; }
