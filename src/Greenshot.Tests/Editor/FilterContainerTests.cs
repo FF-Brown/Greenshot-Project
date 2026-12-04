@@ -26,6 +26,8 @@ using System.IO;
 using System.Linq;
 using Greenshot.Editor.Drawing;
 using Greenshot.Editor.Drawing.Fields;
+using Greenshot.Editor.Drawing.Filters;
+using SixLabors.ImageSharp.PixelFormats;
 using Xunit;
 using static Greenshot.Editor.Drawing.FilterContainer;
 
@@ -94,6 +96,45 @@ namespace Greenshot.Tests.Editor
 
             Assert.True(loaded.HasField(FieldType.PIXEL_SIZE));
             Assert.False(loaded.HasField(FieldType.BLUR_RADIUS));
+        }
+
+        [Fact]
+        public void Highlight_ZoomBlur_KeepsItsFilterOnLoad()
+        {
+            using var surface = new Surface(new Bitmap(100, 100));
+            DrawableContainer highlight = new HighlightContainer(surface) { Left = 20, Top = 20, Width = 40, Height = 30 };
+            highlight.SetFieldValue(FieldType.PREPARED_FILTER_HIGHLIGHT, PreparedFilter.ZOOM_BLUR);
+            highlight.SetFieldValue(FieldType.BLUR_RADIUS, 40);
+            surface.AddElement(highlight, false, false);
+
+            DrawableContainer loaded = SaveAndLoad<HighlightContainer>(surface);
+
+            Assert.Equal(40, loaded.GetField(FieldType.BLUR_RADIUS).Value);
+            var filter = Assert.IsType<ZoomBlurFilter>(Assert.Single(loaded.Filters));
+            Assert.True(filter.Invert);
+        }
+
+        [Fact]
+        public void ZoomBlur_KeepsTheEllipseSharp_AndSmearsOutsideTowardItsMiddle()
+        {
+            // Vertical stripes of 1 pixel: a streak along a row mixes them, one along a column doesn't
+            var area = new NativeRect(0, 0, 100, 100);
+            var pixels = new Bgra32[100 * 100];
+            for (int y = 0; y < 100; y++)
+            {
+                for (int x = 0; x < 100; x++)
+                {
+                    pixels[y * 100 + x] = x % 2 == 0 ? new Bgra32(0, 0, 0, 255) : new Bgra32(255, 255, 255, 255);
+                }
+            }
+            var focus = new NativeRect(40, 40, 20, 20);
+
+            var result = ZoomBlurFilter.ZoomBlur(pixels, area, area, new[] { focus }, 0.5f, false);
+
+            Assert.Equal(pixels[50 * 100 + 50], result[50 * 100 + 50]);
+            Assert.Equal(pixels[50 * 100 + 45], result[50 * 100 + 45]);
+            Assert.InRange(result[50 * 100 + 95].R, (byte)64, (byte)192);
+            Assert.Equal(pixels[95 * 100 + 50], result[95 * 100 + 50]);
         }
 
         [Fact]
